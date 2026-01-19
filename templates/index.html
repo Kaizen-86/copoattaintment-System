@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBA Attainment Portal</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f1f5f9;
+            --text: #1e293b;
+            --white: #fff;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --gray: #64748b;
+            --warning: #f59e0b;
+            --purple: #7c3aed;
+            --teal: #14b8a6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        /* Auth Pages */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%);
+        }
+
+        .auth-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .auth-card h2 {
+            text-align: center;
+            margin: 0 0 24px 0;
+        }
+
+        /* Forms */
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-gray {
+            background: #e2e8f0;
+            color: var(--text);
+        }
+
+        .btn-teal {
+            background: var(--teal);
+            color: white;
+        }
+
+        .btn-purple {
+            background: var(--purple);
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-group .btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar .nav-items {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .navbar .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        /* Session Bar */
+        .session-bar {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 8px 24px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Status Badges */
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-info {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        /* Alert Boxes */
+        .alert {
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .alert-info {
+            background: #e0f2fe;
+            border: 1px solid #0ea5e9;
+            color: #0369a1;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            color: #92400e;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            border: 1px solid #22c55e;
+            color: #166534;
+        }
+
+        .alert-danger {
+            background: #fee2e2;
+            border: 1px solid #ef4444;
+            color: #991b1b;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .mark-input {
+            width: 60px;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .mark-input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .mark-input:disabled {
+            background: #f1f5f9;
+            color: var(--gray);
+        }
+
+        /* List Items */
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .list-item .info {
+            flex: 1;
+        }
+
+        .list-item .info strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .list-item .info small {
+            color: var(--gray);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            background: #e2e8f0;
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-card .label {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        /* Log Items */
+        .log-item {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            background: #fef3c7;
+            border-left: 4px solid var(--warning);
+        }
+
+        .log-item.error {
+            background: #fee2e2;
+            border-left-color: var(--danger);
+        }
+
+        .log-item .meta {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 6px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h3 {
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* Footer Actions */
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: #f8fafc;
+            border-top: 1px solid var(--border);
+            margin: 0 -24px -24px -24px;
+            border-radius: 0 0 12px 12px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Quick Links */
+        .quick-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .quick-link {
+            padding: 6px 12px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .quick-link:hover {
+            background: #cbd5e1;
+        }
+
+        /* Verification Box */
+        .verification-box {
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            border: 2px solid #0ea5e9;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .verification-box h4 {
+            margin: 0 0 12px 0;
+            color: #0369a1;
+        }
+
+        .verifier-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .verifier-card {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        /* Hide utilities */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% if view == 'upload' %}
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>📂 System Setup</h2>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 24px;">Upload required files to initialize
+                the system</p>
+            <form method="POST" enctype="multipart/form-data">
+                <label>Student Master</label><input type="file" name="student_file" required>
+                <label>Faculty Master</label><input type="file" name="faculty_file" required>
+                <label>Subject Mapping</label><input type="file" name="mapping_file" required>
+                <label>Faculty Roles</label><input type="file" name="roles_file" required>
+                <label>Question Pattern</label><input type="file" name="pattern_file" required>
+                <label>CO-PO Matrix</label><input type="file" name="copo_file" required>
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top: 8px;">🚀 Initialize
+                    System</button>
+            </form>
+        </div>
+    </div>
+
+    {% elif view == 'login' %}
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>🏫 Faculty Portal</h2>
+            {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+            <form method="POST">
+                <label>Faculty Name</label>
+                <select name="username" required>
+                    <option value="">-- Select Your Name --</option>
+                    {% for name in names %}<option value="{{ name }}">{{ name }}</option>{% endfor %}
+                </select>
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter password" required>
+                <div class="btn-group">
+                    <button type="submit" name="action" value="login" class="btn btn-primary">Login</button>
+                    <button type="submit" name="action" value="register" class="btn btn-success">Register</button>
+                </div>
+            </form>
+            <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center;">
+                <div class="btn-group" style="justify-content: center; gap: 12px;">
+                    <a href="/admin" class="btn btn-gray">🛡️ Admin</a>
+                    <a href="/mod-portal" class="btn btn-purple">👨‍⚖️ Moderator</a>
+                </div>
+                <a href="/?action=reset"
+                    style="display: block; margin-top: 12px; color: var(--gray); font-size: 0.85rem;">↺ Reset System</a>
+            </div>
+        </div>
+    </div>
+
+    {% elif view == 'session_setup' %}
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>📅 Session Setup</h2>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 24px;">Select exam season to continue
+            </p>
+            <form method="POST" action="/set_session">
+                <label>Exam Season</label>
+                <select name="season" required id="seasonSelect" style="font-size: 1.1rem;">
+                    <!-- Dynamic options generated by JavaScript -->
+                </select>
+                <script>
+                    (function () {
+                        const select = document.getElementById('seasonSelect');
+                        const currentYear = new Date().getFullYear();
+                        const seasons = ['Winter', 'Summer', 'Supplementary'];
+                        // Generate seasons for past 2 years, current year, and next 2 years
+                        for (let y = currentYear - 2; y <= currentYear + 2; y++) {
+                            seasons.forEach(s => {
+                                const opt = document.createElement('option');
+                                opt.value = `${s}${y}`;
+                                opt.textContent = `${s} ${y}`;
+                                // Default to current year Winter
+                                if (y === currentYear && s === 'Winter') opt.selected = true;
+                                select.appendChild(opt);
+                            });
+                        }
+                    })();
+                </script>
+                <button type="submit" class="btn btn-primary btn-block">Continue →</button>
+            </form>
+        </div>
+    </div>
+
+    {% elif view == 'admin_login' %}
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>🛡️ Admin Login</h2>
+            {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+            <form method="POST" action="/admin">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Admin username" required>
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+            <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center;">
+                <button onclick="document.getElementById('resetModal').classList.add('show')"
+                    class="btn btn-gray btn-block">🔐 Forgot Password?</button>
+                <a href="/" style="display: block; margin-top: 12px; color: var(--gray); font-size: 0.85rem;">← Back to
+                    Faculty Login</a>
+            </div>
+        </div>
+    </div>
+    <!-- Reset Modal -->
+    <div class="modal" id="resetModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔐 Reset Password</h3><button class="close-btn"
+                    onclick="document.getElementById('resetModal').classList.remove('show')">&times;</button>
+            </div>
+            <div id="step1">
+                <label>Registered Email</label>
+                <input type="email" id="resetEmail" placeholder="admin@example.com">
+                <button onclick="requestReset()" class="btn btn-primary btn-block">Send Code</button>
+            </div>
+            <div id="step2" style="display: none;">
+                <label>Verification Code</label>
+                <input type="text" id="resetCode" placeholder="6-digit code" maxlength="6"
+                    style="font-family: monospace; text-align: center; letter-spacing: 4px; font-size: 1.5rem;">
+                <label>New Password</label>
+                <input type="password" id="newPassword" placeholder="New password">
+                <button onclick="resetPassword()" class="btn btn-success btn-block">Update Password</button>
+            </div>
+            <div id="resetMsg" style="margin-top: 12px;"></div>
+        </div>
+    </div>
+    <script>
+        function requestReset() { fetch('/admin/request_reset', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: `email=${encodeURIComponent(document.getElementById('resetEmail').value)}` }).then(r => r.json()).then(d => { if (d.error) document.getElementById('resetMsg').innerHTML = `<div class="alert alert-danger">${d.error}</div>`; else { document.getElementById('step1').style.display = 'none'; document.getElementById('step2').style.display = 'block'; document.getElementById('resetMsg').innerHTML = `<div class="alert alert-success">${d.message}${d.code ? ' Code: ' + d.code : ''}</div>`; } }); }
+        function resetPassword() { fetch('/admin/reset_password', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: `code=${document.getElementById('resetCode').value}&new_password=${encodeURIComponent(document.getElementById('newPassword').value)}` }).then(r => r.json()).then(d => { if (d.error) document.getElementById('resetMsg').innerHTML = `<div class="alert alert-danger">${d.error}</div>`; else { alert(d.message); location.reload(); } }); }
+    </script>
+
+    {% elif view == 'admin_panel' %}
+    <div class="navbar">
+        <div class="logo">🛡️ Admin Panel</div>
+        <div class="nav-items">
+            <div class="user-info">👤 {{ user }}</div>
+            <a href="/" class="btn btn-gray btn-sm">Faculty Portal</a>
+            <a href="/admin/logout" class="btn btn-danger btn-sm">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        <!-- Settings -->
+        <div class="card">
+            <div class="card-header">
+                <h3>⚙️ Settings</h3>
+                <button onclick="document.getElementById('changePassModal').classList.add('show')"
+                    class="btn btn-purple btn-sm">Change Password</button>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: flex-end;">
+                <div style="flex: 1;">
+                    <label>Recovery Email</label>
+                    <input type="email" id="adminEmail" value="{{ admin_email }}" placeholder="admin@example.com"
+                        style="margin: 0;">
+                </div>
+                <button onclick="updateEmail()" class="btn btn-warning">Save</button>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number">{{ pending|length }}</div>
+                <div class="label">Pending</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">{{ workload|length }}</div>
+                <div class="label">Verifiers</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">{{ all_logs|length }}</div>
+                <div class="label">Logs</div>
+            </div>
+        </div>
+
+        <!-- Student History Search -->
+        <div class="card" style="border: 2px solid var(--teal);">
+            <div class="card-header">
+                <h3 style="color: #0d9488;">🔍 Student Marks History</h3>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: flex-end; margin-bottom: 16px;">
+                <div style="flex: 1;">
+                    <label>Roll Number</label>
+                    <input type="text" id="studentRollSearch" placeholder="Enter student roll number"
+                        style="margin: 0;">
+                </div>
+                <div style="width: 120px;">
+                    <label>Semester</label>
+                    <select id="studentSemSearch" style="margin: 0; padding: 10px;">
+                        <option value="all">All</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                    </select>
+                </div>
+                <button onclick="searchStudentHistory()" class="btn btn-teal">🔍 Search</button>
+            </div>
+            <div id="studentHistoryResult" style="display: none;">
+                <div id="studentHistoryTable"></div>
+            </div>
+        </div>
+        <script>
+            function searchStudentHistory() {
+                const roll = document.getElementById('studentRollSearch').value.trim();
+                const sem = document.getElementById('studentSemSearch').value;
+                if (!roll) { alert('Enter roll number'); return; }
+
+                fetch('/api/student/history?roll_no=' + encodeURIComponent(roll) + '&semester=' + encodeURIComponent(sem))
+                    .then(r => r.json())
+                    .then(data => {
+                        const div = document.getElementById('studentHistoryTable');
+                        const result = document.getElementById('studentHistoryResult');
+
+                        if (!data.history || data.history.length === 0) {
+                            div.innerHTML = '<p style="text-align:center;color:var(--gray);padding:20px;">No records found for this student.</p>';
+                            result.style.display = 'block';
+                            return;
+                        }
+
+                        let html = '<p style="margin-bottom:12px;"><strong>Student: ' + data.history[0].student_name + '</strong> (Roll: ' + data.history[0].roll_no + ')</p>';
+                        html += '<table style="width:100%;font-size:0.85rem;"><thead><tr><th>Subject</th><th>Class</th><th>Semester</th><th>Season</th><th>Type</th><th>Total</th><th>Date</th></tr></thead><tbody>';
+
+                        data.history.forEach((h, idx) => {
+                            html += `<tr>
+                                <td><strong>${h.subject}</strong></td>
+                                <td>${h.class_name}</td>
+                                <td>${h.semester || '-'}</td>
+                                <td><span class="badge badge-info">${h.season}</span></td>
+                                <td>${h.exam_type || 'marks'}</td>
+                                <td><strong style="font-size:1.1em; color:var(--purple);">${h.total_marks || 0}</strong></td>
+                                <td style="color:var(--gray);font-size:0.75rem;">${h.finalized_at ? h.finalized_at.split('T')[0] : '-'}</td>
+                            </tr>`;
+                        });
+                        html += '</tbody></table>';
+                        div.innerHTML = html;
+                        result.style.display = 'block';
+                    })
+                    .catch(err => {
+                        alert('Error searching: ' + err);
+                    });
+            }
+        </script>
+
+        <!-- ATKT Dashboard -->
+        <div class="card" style="border: 2px solid #ef4444;">
+            <div class="card-header">
+                <h3 style="color: #dc2626;">📊 ATKT Dashboard</h3>
+                <div style="display: flex; gap: 8px;">
+                    <button id="btnRegular" onclick="toggleStudentType('regular')" class="btn btn-gray btn-sm">👤
+                        Regular</button>
+                    <button id="btnAtkt" onclick="toggleStudentType('atkt')" class="btn btn-danger btn-sm"
+                        style="opacity: 1;">⚠️ ATKT</button>
+                </div>
+            </div>
+
+            <!-- Threshold Setting -->
+            <div style="display: flex; gap: 12px; align-items: flex-end; margin-bottom: 16px;">
+                <div style="width: 150px;">
+                    <label>Passing Threshold</label>
+                    <input type="number" id="atktThreshold" value="40" min="0" max="100" style="margin: 0;">
+                </div>
+                <button onclick="loadAtktStudents()" class="btn btn-danger">🔍 Load ATKT Students</button>
+            </div>
+
+            <!-- ATKT Students Table -->
+            <div id="atktStudentsResult" style="display: none;">
+                <div style="background: #fef2f2; padding: 12px; border-radius: 8px; margin-bottom: 16px;">
+                    <strong>Total ATKT Students: <span id="atktCount"
+                            style="color: #dc2626; font-size: 1.25rem;">0</span></strong>
+                </div>
+                <div class="table-container" style="max-height: 300px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Name</th>
+                                <th>Subject</th>
+                                <th>Class</th>
+                                <th>Marks</th>
+                                <th>Threshold</th>
+                                <th>Shortfall</th>
+                                <th>Grace?</th>
+                            </tr>
+                        </thead>
+                        <tbody id="atktTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- What-If Analysis Section -->
+            <div id="whatIfSection"
+                style="border-top: 2px solid #fecaca; padding-top: 16px; margin-top: 16px; display: none;">
+                <h4 style="color: #dc2626; margin-bottom: 12px;">🎯 What-If Grace Analysis</h4>
+                <div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 200px;">
+                        <label>Subject to Apply Grace</label>
+                        <select id="graceSubjectSelect" style="margin: 0;">
+                            <option value="">-- Select Subject --</option>
+                        </select>
+                    </div>
+                    <div style="width: 120px;">
+                        <label>Grace Marks (max 10)</label>
+                        <input type="number" id="graceMarksInput" value="5" min="1" max="10" style="margin: 0;">
+                    </div>
+                    <button onclick="analyzeGrace()" class="btn btn-warning">🔮 Analyze</button>
+                </div>
+
+                <div id="graceResult" style="margin-top: 16px; display: none;">
+                    <div id="graceResultContent"></div>
+                </div>
+            </div>
+        </div>
+        <script>
+            let currentStudentType = 'atkt';
+
+            function toggleStudentType(type) {
+                currentStudentType = type;
+                document.getElementById('btnRegular').style.opacity = type === 'regular' ? '1' : '0.5';
+                document.getElementById('btnAtkt').style.opacity = type === 'atkt' ? '1' : '0.5';
+                // Reload data with new type
+                if (document.getElementById('atktStudentsResult').style.display !== 'none') {
+                    loadAtktStudents();
+                }
+            }
+
+            function loadAtktStudents() {
+                const threshold = document.getElementById('atktThreshold').value || 40;
+
+                fetch('/api/admin/atkt-students?threshold=' + threshold)
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.error) { alert(data.error); return; }
+
+                        const tbody = document.getElementById('atktTableBody');
+                        const result = document.getElementById('atktStudentsResult');
+                        const whatIf = document.getElementById('whatIfSection');
+
+                        if (!data.atkt_students || data.atkt_students.length === 0) {
+                            tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--gray);padding:20px;">No ATKT students found</td></tr>';
+                            document.getElementById('atktCount').textContent = '0';
+                            result.style.display = 'block';
+                            whatIf.style.display = 'none';
+                            return;
+                        }
+
+                        document.getElementById('atktCount').textContent = data.total_atkt;
+
+                        let html = '';
+                        data.atkt_students.forEach(s => {
+                            const graceClass = s.can_pass_with_grace ? 'style="background:#fef3c7;"' : 'style="background:#fee2e2;"';
+                            html += `<tr ${graceClass}>
+                                <td><strong>${s.roll_no}</strong></td>
+                                <td>${s.student_name}</td>
+                                <td><span class="badge badge-info">${s.subject}</span></td>
+                                <td>${s.class_name}</td>
+                                <td style="color:#dc2626;font-weight:bold;">${s.total_marks}</td>
+                                <td>${s.passing_threshold}</td>
+                                <td style="color:#dc2626;">${s.shortfall}</td>
+                                <td>${s.can_pass_with_grace ? '✅ Yes' : '❌ No'}</td>
+                            </tr>`;
+                        });
+                        tbody.innerHTML = html;
+                        result.style.display = 'block';
+
+                        // Populate subject dropdown
+                        const select = document.getElementById('graceSubjectSelect');
+                        select.innerHTML = '<option value="">-- Select Subject --</option>';
+                        data.subjects.forEach(subj => {
+                            select.innerHTML += `<option value="${subj}">${subj}</option>`;
+                        });
+                        whatIf.style.display = 'block';
+                    })
+                    .catch(err => alert('Error: ' + err));
+            }
+
+            function analyzeGrace() {
+                const subject = document.getElementById('graceSubjectSelect').value;
+                const grace = Math.min(parseInt(document.getElementById('graceMarksInput').value) || 0, 10);
+                const threshold = document.getElementById('atktThreshold').value || 40;
+
+                if (!subject) { alert('Please select a subject'); return; }
+                if (grace < 1 || grace > 10) { alert('Grace marks must be between 1 and 10'); return; }
+
+                fetch(`/api/admin/atkt-whatif?subject=${encodeURIComponent(subject)}&grace_marks=${grace}&threshold=${threshold}`)
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.error) { alert(data.error); return; }
+
+                        const div = document.getElementById('graceResultContent');
+                        const result = document.getElementById('graceResult');
+
+                        let html = `<div class="alert alert-success" style="margin-bottom:12px;">
+                            <strong>📊 Results for ${data.subject} with ${data.grace_marks} grace marks:</strong><br>
+                            ✅ <strong style="color:#16a34a;">${data.would_pass_count}</strong> students would pass | 
+                            ❌ <strong style="color:#dc2626;">${data.still_fail_count}</strong> would still fail
+                        </div>`;
+
+                        if (data.would_pass.length > 0) {
+                            html += '<h5 style="color:#16a34a;margin-bottom:8px;">✅ Would Pass with Grace:</h5>';
+                            html += '<table style="width:100%;font-size:0.85rem;margin-bottom:16px;"><thead><tr><th>Roll</th><th>Name</th><th>Current</th><th>After Grace</th><th>Status</th></tr></thead><tbody>';
+                            data.would_pass.forEach(s => {
+                                html += `<tr style="background:#dcfce7;"><td><strong>${s.roll_no}</strong></td><td>${s.student_name}</td><td>${s.current_marks}</td><td style="color:#16a34a;font-weight:bold;">${s.after_grace}</td><td><span class="badge badge-success">Would Pass</span></td></tr>`;
+                            });
+                            html += '</tbody></table>';
+                        }
+
+                        if (data.still_fail.length > 0) {
+                            html += '<h5 style="color:#dc2626;margin-bottom:8px;">❌ Still Need More Marks:</h5>';
+                            html += '<table style="width:100%;font-size:0.85rem;"><thead><tr><th>Roll</th><th>Name</th><th>Current</th><th>After Grace</th><th>Still Short</th></tr></thead><tbody>';
+                            data.still_fail.forEach(s => {
+                                const stillShort = s.passing_threshold - s.after_grace;
+                                html += `<tr style="background:#fee2e2;"><td><strong>${s.roll_no}</strong></td><td>${s.student_name}</td><td>${s.current_marks}</td><td>${s.after_grace}</td><td style="color:#dc2626;">${stillShort.toFixed(1)}</td></tr>`;
+                            });
+                            html += '</tbody></table>';
+                        }
+
+                        // Store would_pass students for apply function
+                        window.lastWouldPass = data.would_pass;
+                        window.lastGraceSubject = data.subject;
+                        window.lastGraceMarks = data.grace_marks;
+
+                        // Add Apply Grace button if there are students who would pass
+                        if (data.would_pass.length > 0) {
+                            html += `<div style="margin-top:16px; padding:16px; background:#fef3c7; border-radius:8px; border:2px solid #f59e0b;">
+                                <h5 style="color:#92400e; margin-bottom:12px;">🎯 Apply Grace Marks</h5>
+                                <div style="margin-bottom:12px;">
+                                    <label>Reason for Grace:</label>
+                                    <input type="text" id="graceReason" placeholder="e.g., Board decision, Special consideration" style="margin:0; width:100%;">
+                                </div>
+                                <p style="font-size:0.9rem; color:#92400e; margin-bottom:12px;">
+                                    ⚠️ This will permanently update marks in database and notify the teacher.
+                                </p>
+                                <button onclick="applyGrace()" class="btn btn-success">✅ Apply ${data.grace_marks} Grace Marks to ${data.would_pass_count} Students</button>
+                            </div>`;
+                        }
+
+                        div.innerHTML = html;
+                        result.style.display = 'block';
+                    })
+                    .catch(err => alert('Error: ' + err));
+            }
+
+            function applyGrace() {
+                if (!window.lastWouldPass || window.lastWouldPass.length === 0) {
+                    alert('No students to apply grace to');
+                    return;
+                }
+
+                const reason = document.getElementById('graceReason').value || 'Admin grace marks';
+                const rollNumbers = window.lastWouldPass.map(s => s.roll_no);
+
+                if (!confirm(`Apply ${window.lastGraceMarks} grace marks to ${rollNumbers.length} students in ${window.lastGraceSubject}?\n\nThis will update their marks in the database and notify the teacher.`)) {
+                    return;
+                }
+
+                fetch('/api/admin/apply-grace', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        subject: window.lastGraceSubject,
+                        grace_marks: window.lastGraceMarks,
+                        roll_numbers: rollNumbers,
+                        reason: reason
+                    })
+                })
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.error) { alert(data.error); return; }
+
+                        alert(`✅ ${data.message}\n\nTeacher has been notified.`);
+
+                        // Show success message
+                        const div = document.getElementById('graceResultContent');
+                        let html = `<div class="alert alert-success">
+                        <strong>✅ Grace Marks Applied Successfully!</strong><br>
+                        ${data.updated_students.length} students updated with ${data.grace_marks} grace marks.<br>
+                        Teacher notification sent.
+                    </div>`;
+                        html += '<table style="width:100%;font-size:0.85rem;"><thead><tr><th>Roll</th><th>Name</th><th>Old Marks</th><th>New Marks</th></tr></thead><tbody>';
+                        data.updated_students.forEach(s => {
+                            html += `<tr style="background:#dcfce7;"><td><strong>${s.roll_no}</strong></td><td>${s.student_name}</td><td>${s.original_marks}</td><td style="color:#16a34a;font-weight:bold;">${s.new_marks}</td></tr>`;
+                        });
+                        html += '</tbody></table>';
+                        div.innerHTML = html;
+
+                        // Clear stored data
+                        window.lastWouldPass = null;
+
+                        // Reload ATKT list to show updated marks
+                        setTimeout(() => loadAtktStudents(), 2000);
+                    })
+                    .catch(err => alert('Error: ' + err));
+            }
+        </script>
+
+        <!-- Grace Marks Log -->
+        <div class="card" style="border: 2px solid #f59e0b;">
+            <div class="card-header">
+                <h3 style="color: #92400e;">📝 Grace Marks Log</h3>
+                <button onclick="loadGraceLog()" class="btn btn-warning btn-sm">🔄 Refresh</button>
+            </div>
+            <div id="graceLogContent">
+                <p style="text-align: center; color: var(--gray); padding: 20px;">Click "Refresh" to load grace marks
+                    history</p>
+            </div>
+        </div>
+        <script>
+            function loadGraceLog() {
+                fetch('/api/admin/grace-log')
+                    .then(r => r.json())
+                    .then(data => {
+                        const div = document.getElementById('graceLogContent');
+
+                        if (!data.logs || data.logs.length === 0) {
+                            div.innerHTML = '<p style="text-align:center;color:var(--gray);padding:20px;">No grace marks applied yet.</p>';
+                            return;
+                        }
+
+                        let html = '<div class="table-container" style="max-height:300px;"><table style="width:100%;font-size:0.85rem;"><thead><tr><th>Date</th><th>Roll No</th><th>Name</th><th>Subject</th><th>Original</th><th>Grace</th><th>New</th><th>By</th><th>Reason</th></tr></thead><tbody>';
+                        data.logs.forEach(log => {
+                            const date = log.applied_at ? log.applied_at.split('T')[0] : '-';
+                            html += `<tr>
+                                <td style="font-size:0.75rem;color:var(--gray);">${date}</td>
+                                <td><strong>${log.roll_no}</strong></td>
+                                <td>${log.student_name || '-'}</td>
+                                <td><span class="badge badge-info">${log.subject}</span></td>
+                                <td>${log.original_marks}</td>
+                                <td style="color:#f59e0b;font-weight:bold;">+${log.grace_marks}</td>
+                                <td style="color:#16a34a;font-weight:bold;">${log.new_marks}</td>
+                                <td style="color:var(--purple);">${log.applied_by}</td>
+                                <td style="font-size:0.75rem;color:var(--gray);">${log.reason || '-'}</td>
+                            </tr>`;
+                        });
+                        html += '</tbody></table></div>';
+                        div.innerHTML = html;
+                    })
+                    .catch(err => alert('Error: ' + err));
+            }
+        </script>
+
+        <!-- Submissions -->
+        <div class="card">
+            <div class="card-header">
+                <h3>📋 Submissions</h3>
+            </div>
+            {% if pending %}
+            {% for item in pending %}
+            <div class="list-item">
+                <div class="info">
+                    <strong>{{ item.subject }} ({{ item.class_name }})</strong>
+                    <small>Teacher: {{ item.original_teacher }} • Status: {{ item.status }}</small>
+                </div>
+                {% if item.verifier1 %}
+                <div style="display: flex; gap: 8px;">
+                    <span
+                        class="badge {% if item.verifier1_status == 'completed' %}badge-success{% else %}badge-warning{% endif %}">{{
+                        item.verifier1 }}</span>
+                    <span
+                        class="badge {% if item.verifier2_status == 'completed' %}badge-success{% else %}badge-warning{% endif %}">{{
+                        item.verifier2 }}</span>
+                </div>
+                {% else %}
+                <button
+                    onclick="assignVerifiers('{{ item.subject }}','{{ item.class_name }}','{{ item.original_teacher }}')"
+                    class="btn btn-teal btn-sm">Assign Verifiers</button>
+                {% endif %}
+            </div>
+            {% endfor %}
+            {% else %}<p style="text-align: center; color: var(--gray); padding: 20px;">No pending submissions</p>{%
+            endif %}
+        </div>
+
+        <!-- Pending Moderator Approvals -->
+        <div class="card" style="border: 2px solid var(--purple);">
+            <div class="card-header">
+                <h3 style="color: #7c3aed;">👨‍⚖️ Pending Moderator Approvals ({{ pending_moderators|length }})</h3>
+            </div>
+            {% if pending_moderators %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>College</th>
+                            <th>Bank</th>
+                            <th>Submitted By</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for mod in pending_moderators %}
+                        <tr>
+                            <td><strong>{{ mod.name }}</strong><br><small style="color:var(--gray);">{{ mod.designation
+                                    }}</small></td>
+                            <td>{{ mod.email }}</td>
+                            <td>{{ mod.college }}</td>
+                            <td>{{ mod.bank_name }}<br><small>{{ mod.bank_account }}</small></td>
+                            <td>{{ mod.added_by }}</td>
+                            <td>
+                                <button data-action="approve" data-id="{{ mod.id }}"
+                                    class="btn btn-success btn-sm mod-action">✓</button>
+                                <button data-action="reject" data-id="{{ mod.id }}"
+                                    class="btn btn-danger btn-sm mod-action">✗</button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p style="text-align: center; color: var(--gray); padding: 20px;">No pending approvals</p>
+            {% endif %}
+        </div>
+
+        <!-- Workload -->
+        <div class="card">
+            <div class="card-header">
+                <h3>📊 Verifier Workload</h3>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Faculty</th>
+                            <th>Tasks</th>
+                        </tr>
+                    </thead>
+                    <tbody>{% for w in workload %}<tr>
+                            <td>{{ w.faculty }}</td>
+                            <td>{{ w.task_count }}</td>
+                        </tr>{% endfor %}</tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Logs -->
+        <div class="card">
+            <div class="card-header">
+                <h3>📝 Verification Logs</h3>
+            </div>
+            {% if all_logs %}
+            <div style="max-height: 300px; overflow-y: auto;">
+                {% for log in all_logs %}
+                <div
+                    class="log-item {% if log.issue_type == 'error' or log.issue_type == 'correction' %}error{% endif %}">
+                    <strong>{{ log.subject }} • Roll: {{ log.roll_no }}</strong>
+                    <div>{{ log.description }}</div>
+                    <div class="meta">{{ log.verifier }} • {{ log.question_id }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}<p style="text-align: center; color: var(--gray);">No logs yet</p>{% endif %}
+        </div>
+    </div>
+    <!-- Change Password Modal -->
+    <div class="modal" id="changePassModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔐 Change Password</h3><button class="close-btn"
+                    onclick="document.getElementById('changePassModal').classList.remove('show')">&times;</button>
+            </div>
+            <label>Current Password</label><input type="password" id="currPass">
+            <label>New Password</label><input type="password" id="newPass">
+            <button onclick="changePassword()" class="btn btn-success btn-block">Update</button>
+            <div id="passMsg" style="margin-top: 12px;"></div>
+        </div>
+    </div>
+    <script>
+        function updateEmail() { fetch('/admin/update_email', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: `email=${encodeURIComponent(document.getElementById('adminEmail').value)}` }).then(r => r.json()).then(d => alert(d.message || d.error)); }
+        function changePassword() { fetch('/admin/change_password', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: `current_password=${encodeURIComponent(document.getElementById('currPass').value)}&new_password=${encodeURIComponent(document.getElementById('newPass').value)}` }).then(r => r.json()).then(d => { document.getElementById('passMsg').innerHTML = d.error ? `<div class="alert alert-danger">${d.error}</div>` : `<div class="alert alert-success">${d.message}</div>`; if (d.success) setTimeout(() => location.reload(), 1000); }); }
+        function assignVerifiers(s, c, t) { if (!confirm('Assign 2 random verifiers?')) return; fetch('/admin/assign_verifiers', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: `subject=${encodeURIComponent(s)}&class_name=${encodeURIComponent(c)}&original_teacher=${encodeURIComponent(t)}` }).then(r => r.json()).then(d => { if (d.error) alert(d.error); else { alert(`Assigned: ${d.verifier1}, ${d.verifier2}`); location.reload(); } }); }
+        document.addEventListener('click', function (e) {
+            if (e.target.classList.contains('mod-action')) {
+                var action = e.target.dataset.action;
+                var id = e.target.dataset.id;
+                var msg = action === 'approve' ? 'Approve this moderator?' : 'Reject this moderator?';
+                if (!confirm(msg)) return;
+                var url = action === 'approve' ? '/admin/moderator/approve' : '/admin/moderator/reject';
+                fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'moderator_id=' + id })
+                    .then(function (r) { return r.json(); })
+                    .then(function (d) { alert(d.message || d.error); location.reload(); });
+            }
+        });
+    </script>
+
+    {% elif view == 'verification_portal' %}
+    <div class="navbar">
+        <div class="logo">✅ Verification</div>
+        <div class="nav-items">
+            <div class="user-info">👤 {{ user }}</div>
+            <a href="/" class="btn btn-gray btn-sm">Dashboard</a>
+        </div>
+    </div>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h3>📋 My Tasks</h3>
+            </div>
+            {% if my_tasks %}
+            {% for t in my_tasks %}
+            <div class="list-item">
+                <div class="info">
+                    <strong>{{ t.subject }} ({{ t.class_name }})</strong>
+                    <small>Teacher: {{ t.original_teacher }}</small>
+                </div>
+                <a href="/verification/view/{{ t.subject }}/{{ t.class_name }}" class="btn btn-teal btn-sm">Verify</a>
+            </div>
+            {% endfor %}
+            {% else %}<p style="text-align: center; color: var(--gray); padding: 20px;">No pending tasks</p>{% endif %}
+        </div>
+        {% if completed %}
+        <div class="card">
+            <div class="card-header">
+                <h3>✅ Completed</h3>
+            </div>
+            {% for t in completed %}
+            <div class="list-item">
+                <div class="info"><strong>{{ t.subject }} ({{ t.class_name }})</strong></div>
+                <span class="badge badge-success">Done</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    {% elif view == 'verification_view' %}
+    <div class="navbar">
+        <div class="logo">✅ Verifying: {{ subject }}</div>
+        <div class="nav-items">
+            <a href="/verification" class="btn btn-gray btn-sm">← Back</a>
+        </div>
+    </div>
+    <div class="container">
+        <div class="alert alert-info">Cross-verify marks and add logs for any issues found.</div>
+
+        <div class="card" style="padding: 0; overflow: hidden;">
+            <div class="table-container" style="max-height: 50vh;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll</th>
+                            <th>Name</th>{% for q in questions %}<th>{{ q.id }}</th>{% endfor %}<th>Total</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for std in students %}
+                        <tr>
+                            <td>{{ std.Roll_No }}</td>
+                            <td style="text-align: left;">{{ std.Student_Name }}</td>
+                            {% for q in questions %}<td><input type="number" class="mark-input"
+                                    value="{{ marks_cache.get('m_' ~ std.Roll_No ~ '_' ~ q.id, '') }}" disabled></td>{%
+                            endfor %}
+                            <td><strong class="row-total">0</strong></td>
+                            <td><button class="btn btn-warning btn-sm"
+                                    onclick="openLog('{{ std.Roll_No }}','{{ std.Student_Name }}')">+ Log</button></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        {% if logs %}
+        <div class="card">
+            <div class="card-header">
+                <h3>📝 Logs</h3>
+            </div>
+            {% for log in logs %}
+            <div class="log-item {% if log.issue_type == 'error' %}error{% endif %}">
+                <strong>Roll {{ log.roll_no }} • {{ log.question_id }}</strong>: {{ log.description }}
+                <div class="meta">{{ log.verifier }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/verification/complete" style="text-align: center;">
+            <input type="hidden" name="subject" value="{{ subject }}">
+            <input type="hidden" name="class_name" value="{{ class_name }}">
+            <button type="submit" class="btn btn-success" onclick="return confirm('Complete verification?')">✅ Complete
+                Verification</button>
+        </form>
+    </div>
+    <!-- Log Modal -->
+    <div class="modal" id="logModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📝 Add Log</h3><button class="close-btn"
+                    onclick="document.getElementById('logModal').classList.remove('show')">&times;</button>
+            </div>
+            <form id="logForm">
+                <input type="hidden" name="subject" value="{{ subject }}">
+                <input type="hidden" name="class_name" value="{{ class_name }}">
+                <input type="hidden" name="roll_no" id="logRoll">
+                <label>Student: <span id="logStudent" style="font-weight: 600;"></span></label>
+                <label>Question (optional)</label>
+                <select name="question_id">
+                    <option value="General">General</option>{% for q in questions %}<option value="{{ q.id }}">{{ q.id
+                        }}</option>{% endfor %}
+                </select>
+                <label>Type</label>
+                <select name="issue_type">
+                    <option value="note">Note</option>
+                    <option value="warning">Warning</option>
+                    <option value="error">Error</option>
+                    <option value="correction">Correction</option>
+                </select>
+                <label>Description</label>
+                <textarea name="description" rows="3" required placeholder="Describe the issue..."></textarea>
+                <button type="submit" class="btn btn-success btn-block">Add Log</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        function openLog(r, n) { document.getElementById('logRoll').value = r; document.getElementById('logStudent').textContent = `${r} - ${n}`; document.getElementById('logModal').classList.add('show'); }
+        document.getElementById('logForm').onsubmit = function (e) { e.preventDefault(); fetch('/verification/add_log', { method: 'POST', body: new URLSearchParams(new FormData(this)) }).then(r => r.json()).then(d => { if (d.success) { alert('Log added!'); location.reload(); } else alert(d.error); }); };
+        document.querySelectorAll('tbody tr').forEach(r => { let t = 0; r.querySelectorAll('.mark-input').forEach(i => { let v = parseFloat(i.value); if (!isNaN(v)) t += v; }); r.querySelector('.row-total').textContent = t; });
+    </script>
+
+    {% elif view == 'moderator_portal' %}
+    <div class="navbar">
+        <div class="logo">👨‍⚖️ Moderator</div>
+        <div class="nav-items">
+            <div class="user-info">👤 {{ user }}</div>
+            <a href="/" class="btn btn-gray btn-sm">Dashboard</a>
+        </div>
+    </div>
+    <div class="container">
+        {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+        <div class="card">
+            <div class="card-header">
+                <h3>📋 Pending Moderation</h3>
+            </div>
+            {% if pending %}
+            {% for p in pending %}
+            <div class="list-item">
+                <div class="info">
+                    <strong>{{ p.subject }} ({{ p.class_name }})</strong>
+                    <small>Teacher: {{ p.original_teacher }}</small>
+                </div>
+                <button onclick="openCode('{{ p.subject }}','{{ p.class_name }}')" class="btn btn-purple btn-sm">Enter
+                    Code</button>
+            </div>
+            {% endfor %}
+            {% else %}<p style="text-align: center; color: var(--gray); padding: 20px;">No pending tasks</p>{% endif %}
+        </div>
+    </div>
+    <div class="modal" id="codeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔐 Enter Code</h3><button class="close-btn"
+                    onclick="document.getElementById('codeModal').classList.remove('show')">&times;</button>
+            </div>
+            <form method="POST" action="/moderator">
+                <input type="hidden" name="subject" id="modalSubject">
+                <input type="hidden" name="class_name" id="modalClass">
+                <label>Moderation Code</label>
+                <input type="text" name="moderation_code" maxlength="6"
+                    style="font-family: monospace; text-align: center; letter-spacing: 4px; font-size: 1.5rem; text-transform: uppercase;"
+                    required>
+                <button type="submit" class="btn btn-success btn-block">Validate</button>
+            </form>
+        </div>
+    </div>
+    <script>function openCode(s, c) { document.getElementById('modalSubject').value = s; document.getElementById('modalClass').value = c; document.getElementById('codeModal').classList.add('show'); }</script>
+
+    {% elif view == 'moderator_edit' %}
+    <div class="navbar">
+        <div class="logo">👨‍⚖️ Editing: {{ subject }}</div>
+        <div class="nav-items"><a href="/moderator" class="btn btn-gray btn-sm">← Back</a></div>
+    </div>
+    <div class="container">
+        <div class="alert alert-warning">Editing marks from: <strong>{{ original_teacher }}</strong></div>
+        <form method="POST" action="/finalize_moderation">
+            <input type="hidden" name="subject" value="{{ subject }}">
+            <input type="hidden" name="class_name" value="{{ class_name }}">
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div class="table-container" style="max-height: 50vh;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll</th>
+                                <th>Name</th>{% for q in questions %}<th>{{ q.id }}</th>{% endfor %}<th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for std in students %}
+                            <tr class="edit-row">
+                                <td>{{ std.Roll_No }}</td>
+                                <td style="text-align: left;">{{ std.Student_Name }}</td>
+                                {% for q in questions %}<td><input type="number" class="mark-input"
+                                        name="m_{{ std.Roll_No }}_{{ q.id }}"
+                                        value="{{ marks_cache.get('m_' ~ std.Roll_No ~ '_' ~ q.id, '') }}" min="0"
+                                        max="{{ q.max }}" step="0.5"></td>{% endfor %}
+                                <td><strong class="row-total">0</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="action-bar">
+                    <span></span>
+                    <button type="submit" class="btn btn-danger"
+                        onclick="return confirm('This will LOCK marks permanently!')">🔒 Finalize</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script>
+        document.querySelectorAll('.edit-row').forEach(r => {
+            const inputs = r.querySelectorAll('.mark-input'), total = r.querySelector('.row-total');
+            const calc = () => { let s = 0; inputs.forEach(i => { let v = parseFloat(i.value); if (!isNaN(v)) s += v; }); total.textContent = s; };
+            calc(); inputs.forEach(i => i.addEventListener('input', calc));
+        });
+    </script>
+
+    {% elif view == 'dashboard' %}
+    <div class="navbar">
+        <div class="logo">📚 NBA Attainment</div>
+        <div class="nav-items">
+            <div class="quick-links">
+                <a href="/" class="quick-link">🏠 Dashboard</a>
+                <a href="/admin" class="quick-link">🛡️ Admin</a>
+                <a href="/verification" class="quick-link">✅ Verify</a>
+            </div>
+            <div class="user-info">👤 {{ user }}</div>
+            <a href="/?action=logout" class="btn btn-danger btn-sm">Logout</a>
+        </div>
+    </div>
+    <div class="session-bar">
+        <span>📅 {{ session_year }} • {{ session_season }}</span>
+        <a href="/?action=reset" style="color: white; font-size: 0.85rem;">↺ Reset</a>
+    </div>
+    <div class="container">
+
+        <!-- Notifications -->
+        {% if notifications %}
+        <div style="margin-bottom: 16px;">
+            {% for notif in notifications %}
+            <div class="alert alert-{{ notif.notification_type|default('info') }}"
+                style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <strong>🔔 {{ notif.subject }} ({{ notif.class_name }})</strong>
+                    <p style="margin: 4px 0 0 0; font-size: 0.9rem;">{{ notif.message }}</p>
+                </div>
+                <button onclick="dismissNotification('{{ notif.id }}')" class="btn btn-gray btn-sm">✕</button>
+            </div>
+            {% endfor %}
+        </div>
+        <script>
+            function dismissNotification(id) {
+                fetch('/api/notification/dismiss?id=' + id).then(() => {
+                    location.reload();
+                });
+            }
+        </script>
+        {% endif %}
+
+        <!-- Subject Selection -->
+        <div class="card">
+            <div style="display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap;">
+                <form method="GET" style="flex: 1; min-width: 250px;">
+                    <label>Subject</label>
+                    <select name="subject" onchange="this.form.submit()" style="margin: 0;">
+                        {% for sub in subjects %}<option value="{{ sub.Subject_Name }}" {% if sub.Subject_Name==curr_sub
+                            %}selected{% endif %}>{{ sub.Class }} - {{ sub.Subject_Name }}</option>{% endfor %}
+                    </select>
+                </form>
+                {% if not is_locked %}
+                <form method="POST" enctype="multipart/form-data"
+                    style="display: flex; gap: 8px; align-items: flex-end;">
+                    <div>
+                        <label style="color: #0ea5e9;">📁 Upload Marks</label>
+                        <input type="file" name="marks_upload" accept=".csv,.xlsx" style="margin: 0;" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- View Final Marks Button -->
+        <div class="card" style="border: 2px solid var(--success);">
+            <div class="card-header">
+                <h3 style="color: #16a34a;">📋 Final Marks</h3>
+                <div style="display: flex; gap: 8px;">
+                    <button onclick="viewFinalMarks()" class="btn btn-success btn-sm">👁️ View Final Marks</button>
+                    {% if not is_locked %}
+                    <button onclick="confirmMarks()" class="btn btn-warning btn-sm">✅ Confirm Marks</button>
+                    {% endif %}
+                </div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--gray); margin-bottom: 12px;">
+                💡 Click "Confirm Marks" to make marks visible to admin for ATKT analysis.
+            </p>
+            <div id="confirmStatus" style="margin-bottom: 8px;"></div>
+            <div id="finalMarksContent" style="display: none;">
+                <div id="finalMarksStatus" style="margin-bottom: 12px;"></div>
+                <div id="finalMarksTable"></div>
+            </div>
+        </div>
+        <script>
+            function confirmMarks() {
+                const subject = '{{ curr_sub }}';
+                const className = '{{ curr_class }}';
+
+                if (!confirm('Confirm marks for ' + subject + '?\n\nThis will make marks visible to admin for ATKT analysis.\nYou can still edit and re-confirm later.')) {
+                    return;
+                }
+
+                fetch('/api/confirm-marks', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ subject: subject, class_name: className })
+                })
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.success) {
+                            document.getElementById('confirmStatus').innerHTML =
+                                '<div class="alert alert-success">✅ ' + data.message + '</div>';
+                        } else {
+                            alert(data.error || 'Failed to confirm marks');
+                        }
+                    })
+                    .catch(err => alert('Error: ' + err));
+            }
+
+            function viewFinalMarks() {
+                const subject = '{{ curr_sub }}';
+                const className = '{{ curr_class }}';
+
+                fetch(`/api/final-marks?subject=${encodeURIComponent(subject)}&class_name=${encodeURIComponent(className)}`)
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.error) { alert(data.error); return; }
+
+                        const statusDiv = document.getElementById('finalMarksStatus');
+                        const tableDiv = document.getElementById('finalMarksTable');
+                        const content = document.getElementById('finalMarksContent');
+
+                        // Status badge
+                        let statusBadge = 'badge-info';
+                        if (data.status === 'finalized') statusBadge = 'badge-success';
+                        else if (data.status === 'verified') statusBadge = 'badge-success';
+                        else if (data.status.includes('pending')) statusBadge = 'badge-warning';
+
+                        statusDiv.innerHTML = `
+                            <div class="alert alert-success" style="margin:0;">
+                                <strong>Subject:</strong> ${data.subject} | 
+                                <strong>Class:</strong> ${data.class_name} | 
+                                <strong>Status:</strong> <span class="badge ${statusBadge}">${data.status}</span><br>
+                                <strong>Last Modified By:</strong> ${data.last_modified_by}
+                            </div>
+                        `;
+
+                        if (!data.students || data.students.length === 0) {
+                            tableDiv.innerHTML = '<p style="text-align:center;color:var(--gray);padding:20px;">No marks found for this subject.</p>';
+                        } else {
+                            let html = '<div class="table-container" style="max-height:400px;"><table><thead><tr><th>Roll</th><th>Name</th><th>Total Marks</th><th>Grace</th><th>Final Total</th></tr></thead><tbody>';
+                            data.students.forEach(s => {
+                                const baseTotal = s.total - (s.grace_marks || 0);
+                                const graceDisplay = s.grace_marks ? `<span style="color:#f59e0b;font-weight:bold;">+${s.grace_marks}</span>` : '-';
+                                html += `<tr>
+                                    <td><strong>${s.roll_no}</strong></td>
+                                    <td>${s.student_name || '-'}</td>
+                                    <td>${baseTotal.toFixed(1)}</td>
+                                    <td>${graceDisplay}</td>
+                                    <td style="color:#16a34a;font-weight:bold;font-size:1.1rem;">${s.total}</td>
+                                </tr>`;
+                            });
+                            html += '</tbody></table></div>';
+                            html += `<p style="margin-top:12px;color:var(--gray);text-align:center;">Total Students: ${data.total_students}</p>`;
+                            tableDiv.innerHTML = html;
+                        }
+
+                        content.style.display = 'block';
+                    })
+                    .catch(err => alert('Error: ' + err));
+            }
+        </script>
+
+        <!-- CO-PO Subject Selector -->
+        <div class="card" style="border: 2px solid var(--purple);">
+            <div class="card-header">
+                <h3 style="color: #7c3aed;">🎯 CO-PO Mapping</h3>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 200px;">
+                    <label>Select Subject for CO-PO Mapping</label>
+                    <select id="copoSubjectSelect" style="margin: 0;">
+                        <option value="">-- Loading Subjects --</option>
+                    </select>
+                </div>
+                <button onclick="setCopoSubject()" class="btn btn-purple">💾 Apply</button>
+            </div>
+            <div id="copoStatus" style="margin-top: 12px;"></div>
+        </div>
+        <script>
+            // Load COPO subjects on page load
+            document.addEventListener('DOMContentLoaded', function () {
+                fetch('/api/copo-subjects')
+                    .then(r => r.json())
+                    .then(data => {
+                        const select = document.getElementById('copoSubjectSelect');
+                        if (data.subjects && data.subjects.length > 0) {
+                            select.innerHTML = '<option value="">-- Select Subject --</option>';
+                            data.subjects.forEach(subj => {
+                                // Check if this matches current subject
+                                const selected = subj.toLowerCase() === '{{ curr_sub|lower }}' ? 'selected' : '';
+                                select.innerHTML += `<option value="${subj}" ${selected}>${subj}</option>`;
+                            });
+                        } else {
+                            select.innerHTML = '<option value="">No subjects found in copo.xlsx</option>';
+                        }
+                    })
+                    .catch(err => {
+                        document.getElementById('copoSubjectSelect').innerHTML = '<option value="">Error loading subjects</option>';
+                    });
+            });
+
+            function setCopoSubject() {
+                const subject = document.getElementById('copoSubjectSelect').value;
+                if (!subject) { alert('Please select a subject'); return; }
+
+                fetch('/api/set-copo-subject', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ copo_subject: subject })
+                })
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.success) {
+                            document.getElementById('copoStatus').innerHTML = `
+                            <div class="alert alert-success">✅ CO-PO mapping set to: <strong>${subject}</strong>. 
+                            This will be used for PO/PSO calculation in reports.</div>`;
+                        } else {
+                            alert(data.error || 'Failed to set CO-PO subject');
+                        }
+                    })
+                    .catch(err => alert('Error: ' + err));
+            }
+        </script>
+
+        <!-- Status Alerts -->
+        {% if is_locked %}
+        <div
+            class="alert {% if mod_status.status == 'pending_moderation' %}alert-warning{% else %}alert-success{% endif %}">
+            {% if mod_status.status == 'pending_moderation' %}⏳ <strong>Pending Moderation</strong> - Marks locked until
+            moderator completes.
+            {% elif mod_status.status == 'finalized' %}✅ <strong>Finalized</strong> - Marks permanently locked.
+            {% endif %}
+        </div>
+        {% elif mod_status and mod_status.status == 'pending_verification' %}
+        <div class="alert alert-info">🔍 <strong>Pending Verification</strong> - Verifiers are reviewing. You can still
+            edit.</div>
+        {% elif mod_status and mod_status.status == 'verified' %}
+        <div class="alert alert-success">✅ <strong>Verification Complete!</strong> Review logs below and click "Final
+            Submit".</div>
+        {% endif %}
+
+        <!-- Verification Status -->
+        {% if ver_status %}
+        <div class="verification-box">
+            <h4>🔍 Verification Status</h4>
+            <div class="verifier-cards">
+                <div class="verifier-card">
+                    <strong>Verifier 1:</strong> {{ ver_status.verifier1 }}
+                    <span
+                        class="badge {% if ver_status.verifier1_status == 'completed' %}badge-success{% else %}badge-warning{% endif %}">{{
+                        ver_status.verifier1_status }}</span>
+                </div>
+                <div class="verifier-card">
+                    <strong>Verifier 2:</strong> {{ ver_status.verifier2 }}
+                    <span
+                        class="badge {% if ver_status.verifier2_status == 'completed' %}badge-success{% else %}badge-warning{% endif %}">{{
+                        ver_status.verifier2_status }}</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Verification Logs -->
+        {% if ver_logs %}
+        <div class="card" style="border: 2px solid var(--warning);">
+            <div class="card-header">
+                <h3 style="color: #92400e;">📝 Feedback ({{ ver_logs|length }})</h3>
+            </div>
+            {% for log in ver_logs %}
+            <div class="log-item {% if log.issue_type == 'error' or log.issue_type == 'correction' %}error{% endif %}">
+                <strong>{{ log.question_id }} • Roll: {{ log.roll_no }}</strong>
+                <div>{{ log.description }}</div>
+                <div class="meta">{{ log.verifier }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- External Moderator Management -->
+        <div class="card" style="border: 2px solid var(--purple);">
+            <div class="card-header">
+                <h3 style="color: #7c3aed;">👨‍⚖️ External Moderators</h3>
+                <button onclick="document.getElementById('addModeratorModal').classList.add('show')"
+                    class="btn btn-purple btn-sm">+ Register Moderator</button>
+            </div>
+            <div id="myModeratorsDiv">
+                <p style="text-align: center; color: var(--gray); padding: 10px;">Loading...</p>
+            </div>
+
+            <!-- Send to Moderation Section -->
+            <div style="border-top: 1px solid var(--border); padding: 16px; margin-top: 16px;">
+                <h4 style="margin-bottom: 12px;">📤 Send to Moderation</h4>
+                <div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 200px;">
+                        <label>Select Approved Moderator</label>
+                        <select id="extModeratorSelect" style="margin: 0;">
+                            <option value="">-- Loading approved moderators --</option>
+                        </select>
+                    </div>
+                    <button onclick="assignToModerator()" class="btn btn-purple">📧 Send Code</button>
+                </div>
+                <div id="assignResult" style="margin-top: 12px; display: none;" class="alert alert-success">
+                    Code: <strong id="assignedCode" style="font-family: monospace; font-size: 1.25rem;"></strong>
+                    <br><small>Code sent to moderator email (if email is configured)</small>
+                </div>
+            </div>
+
+            <!-- View Moderation Changes Section -->
+            {% if mod_status and mod_status.status == 'finalized' %}
+            <div style="border-top: 1px solid var(--border); padding: 16px; margin-top: 16px;">
+                <h4 style="margin-bottom: 12px;">📊 Moderation Changes</h4>
+                <p style="color: var(--gray); font-size: 0.9rem;">Moderation completed by: <strong>{{
+                        mod_status.finalized_by or 'Moderator' }}</strong></p>
+                <div style="display: flex; gap: 12px;">
+                    <button onclick="viewModerationChanges()" class="btn btn-teal">🔍 View Changes</button>
+                    <button onclick="generateModerationReport()" class="btn btn-warning">📄 Generate Report</button>
+                </div>
+                <div id="modChangesResult" style="margin-top: 16px; display: none;">
+                    <div id="modChangesTable"></div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        <script>
+            // Load my moderators
+            fetch('/api/moderator/my-list').then(r => r.json()).then(data => {
+                const div = document.getElementById('myModeratorsDiv');
+                if (!data.moderators || data.moderators.length === 0) {
+                    div.innerHTML = '<p style="text-align:center;color:var(--gray);padding:20px;">No moderators registered yet. Click "Register Moderator" to add one.</p>';
+                } else {
+                    let html = '<table style="width:100%;font-size:0.9rem;"><thead><tr><th>Name</th><th>Email</th><th>Status</th></tr></thead><tbody>';
+                    data.moderators.forEach(m => {
+                        let badge = m.status === 'approved' ? 'badge-success' : (m.status === 'pending' ? 'badge-warning' : 'badge-danger');
+                        html += `<tr><td><strong>${m.name}</strong><br><small style="color:var(--gray);">${m.college || ''}</small></td><td>${m.email}</td><td><span class="badge ${badge}">${m.status}</span></td></tr>`;
+                    });
+                    html += '</tbody></table>';
+                    div.innerHTML = html;
+                }
+            });
+
+            // Load approved moderators for dropdown
+            fetch('/api/moderator/approved').then(r => r.json()).then(data => {
+                const select = document.getElementById('extModeratorSelect');
+                if (!data.moderators || data.moderators.length === 0) {
+                    select.innerHTML = '<option value="">-- No approved moderators --</option>';
+                } else {
+                    select.innerHTML = '<option value="">-- Select Moderator --</option>';
+                    data.moderators.forEach(m => {
+                        select.innerHTML += `<option value="${m.id}">${m.name} (${m.email})</option>`;
+                    });
+                }
+            });
+
+            function assignToModerator() {
+                const modId = document.getElementById('extModeratorSelect').value;
+                if (!modId) { alert('Please select a moderator'); return; }
+                if (!confirm('Send paper to this moderator for moderation?')) return;
+
+                fetch('/api/moderator/assign', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `subject={{ curr_sub }}&class_name={{ curr_class }}&moderator_id=${modId}`
+                }).then(r => r.json()).then(data => {
+                    if (data.error) { alert(data.error); }
+                    else {
+                        document.getElementById('assignedCode').textContent = data.code;
+                        document.getElementById('assignResult').style.display = 'block';
+                        alert(data.message + '\nAccess Code: ' + data.code + '\n' + data.email_status);
+                    }
+                });
+            }
+
+            function viewModerationChanges() {
+                fetch(`/api/moderation/comparison?subject={{ curr_sub }}&class_name={{ curr_class }}&season={{ session_season }}`)
+                    .then(r => r.json())
+                    .then(data => {
+                        const div = document.getElementById('modChangesTable');
+                        const result = document.getElementById('modChangesResult');
+
+                        if (!data.comparison || data.comparison.length === 0) {
+                            div.innerHTML = '<div class="alert alert-success">✅ No changes made by moderator - marks are same as original.</div>';
+                            result.style.display = 'block';
+                            return;
+                        }
+
+                        let html = `<div class="alert alert-warning">⚠️ ${data.total_changed} students had marks changed by moderator</div>`;
+                        html += '<table style="width:100%;font-size:0.85rem;"><thead><tr><th>Roll</th><th>Name</th><th>Question</th><th>Original</th><th>After Mod</th><th>Diff</th></tr></thead><tbody>';
+
+                        data.comparison.forEach(c => {
+                            c.changes.forEach((ch, idx) => {
+                                const diffColor = ch.diff > 0 ? 'color:#10b981;' : (ch.diff < 0 ? 'color:#ef4444;' : '');
+                                html += `<tr>
+                                    ${idx === 0 ? `<td rowspan="${c.changes.length}"><strong>${c.roll_no}</strong></td><td rowspan="${c.changes.length}">${c.student_name}</td>` : ''}
+                                    <td style="background:#fef3c7;"><strong>${ch.question}</strong></td>
+                                    <td>${ch.original}</td>
+                                    <td>${ch.moderated}</td>
+                                    <td style="${diffColor}font-weight:bold;">${ch.diff > 0 ? '+' : ''}${ch.diff}</td>
+                                </tr>`;
+                            });
+                        });
+                        html += '</tbody></table>';
+                        div.innerHTML = html;
+                        result.style.display = 'block';
+                    });
+            }
+
+            function generateModerationReport() {
+                fetch(`/api/moderation/comparison?subject={{ curr_sub }}&class_name={{ curr_class }}&season={{ session_season }}`)
+                    .then(r => r.json())
+                    .then(data => {
+                        if (!data.comparison || data.comparison.length === 0) {
+                            alert('No changes to report - marks are same as original.');
+                            return;
+                        }
+
+                        // Generate CSV
+                        let csv = 'Roll No,Student Name,Question,Original Marks,After Moderation,Difference\n';
+                        data.comparison.forEach(c => {
+                            c.changes.forEach(ch => {
+                                csv += `${c.roll_no},"${c.student_name}",${ch.question},${ch.original},${ch.moderated},${ch.diff}\n`;
+                            });
+                        });
+
+                        // Download
+                        const blob = new Blob([csv], { type: 'text/csv' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `Moderation_Report_{{ curr_sub }}_{{ curr_class }}.csv`;
+                        a.click();
+                    });
+            }
+        </script>
+
+
+        <!-- Old internal moderator assignment removed - using external moderator system above -->
+
+        <!-- Tabs for Overall Role -->
+        {% if has_overall %}
+        <div class="tabs">
+            <a href="?tab=internal&subject={{ curr_sub }}"
+                class="tab {% if active_tab == 'internal' %}active{% endif %}">📝 Internal</a>
+            <a href="?tab=external&subject={{ curr_sub }}"
+                class="tab {% if active_tab == 'external' %}active{% endif %}">📄 External</a>
+            <a href="?tab=practical&subject={{ curr_sub }}"
+                class="tab {% if active_tab == 'practical' %}active{% endif %}">🔬 Practical</a>
+        </div>
+
+        <!-- Column Configuration - Only for Internal Tab -->
+        {% if active_tab == 'internal' %}
+        <div class="card" style="border: 2px solid var(--teal);">
+            <div class="card-header">
+                <h3 style="color: #0d9488;">📊 Configure Columns (Internal)</h3>
+                <div style="display: flex; gap: 8px;">
+                    <button onclick="document.getElementById('addColumnModal').classList.add('show')"
+                        class="btn btn-teal btn-sm">+ Add Column</button>
+                    <button onclick="document.getElementById('addMultipleModal').classList.add('show')"
+                        class="btn btn-purple btn-sm">+ Add Multiple</button>
+                    <button onclick="document.getElementById('calcColumnModal').classList.add('show')"
+                        class="btn btn-warning btn-sm">📊 Calculated</button>
+                </div>
+            </div>
+
+            {% if column_config %}
+            <div style="margin-bottom: 16px;">
+                <table style="width: 100%; font-size: 0.9rem;">
+                    <thead>
+                        <tr>
+                            <th>Column Name</th>
+                            <th>Max Marks</th>
+                            <th>CO Mapping</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for col in column_config %}
+                        <tr>
+                            <td><strong>{{ col.column_name }}</strong></td>
+                            <td>{{ col.max_marks }}</td>
+                            <td>{% if col.co_mapping %}<span class="badge badge-info">{{ col.co_mapping }}</span>{% else
+                                %}<span style="color: var(--gray);">Not mapped</span>{% endif %}</td>
+                            <td><button onclick="deleteColumn('{{ col.column_name }}')"
+                                    class="btn btn-danger btn-sm">×</button></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p style="color: var(--gray); text-align: center; padding: 20px;">No columns configured. Click "Add Column"
+                or "Add Multiple" to create columns.</p>
+            {% endif %}
+
+            <div class="alert alert-info" style="margin: 0;">
+                <strong>💡 Tip:</strong> Add columns to define your marking structure. These columns will appear in the
+                marks entry table below.
+            </div>
+        </div>
+        {% endif %}
+        {% endif %}
+
+        <!-- Marks Entry -->
+        <form method="POST" action="/submit_data" id="marksForm">
+            <input type="hidden" name="subject" value="{{ curr_sub }}">
+            <input type="hidden" name="class_name" value="{{ curr_class }}">
+            <input type="hidden" name="active_tab" value="{{ active_tab }}">
+
+            <div class="card" style="margin-bottom: 12px; padding: 12px 20px;">
+                <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <label style="margin: 0; white-space: nowrap;">ATKT Threshold:</label>
+                        <input type="number" name="atkt_threshold" value="40" min="0" style="width: 80px; margin: 0;">
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;"
+                        title="Select best N subquestions per main question (leave empty to use all)">
+                        <label style="margin: 0; white-space: nowrap;">Best of:</label>
+                        <input type="number" name="best_n" id="bestNInput" min="1" max="10" placeholder="All"
+                            style="width: 70px; margin: 0;">
+                        <small style="color: var(--gray);">subQ/Q</small>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <span class="badge badge-success" id="nc">Normal: 0</span>
+                        <span class="badge badge-danger" id="mc">Medical: 0</span>
+                        <span class="badge badge-warning" id="ac">ATKT: 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 0; overflow: hidden;">
+                {% if msg %}<div class="alert alert-success" style="margin: 16px;">{{ msg }}</div>{% endif %}
+                <div class="table-container" style="max-height: 50vh;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll</th>
+                                <th style="text-align: left;">Name</th>
+                                {% for q in questions %}<th{% if q.formula %} style="background: #fef3c7;" {% endif %}>
+                                    {{ q.id }}<br><small>({{ q.max }})</small></th>{% endfor %}
+                                    <th>Total</th>
+                                    <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for std in students %}
+                            <tr class="student-row">
+                                <td>{{ std.Roll_No }}</td>
+                                <td style="text-align: left;">{{ std.Student_Name }}</td>
+                                {% for q in questions %}<td><input type="number"
+                                        class="mark-input{% if q.formula %} calc-col{% endif %}"
+                                        name="m_{{ std.Roll_No }}_{{ q.id }}" data-col="{{ q.id }}" {% if q.formula
+                                        %}data-formula="{{ q.formula }}" readonly
+                                        style="background: #fef9c3; font-weight: bold;" {% endif %}
+                                        value="{{ marks_cache.get('m_' ~ std.Roll_No ~ '_' ~ q.id, '') }}" min="0"
+                                        max="{{ q.max }}" step="0.5" {% if is_locked %}disabled{% endif %}></td>{%
+                                endfor %}
+                                <td><strong class="row-total">0</strong></td>
+                                <td class="status-cell"><span class="badge badge-success">Normal</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="action-bar">
+                    <div></div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        {% if not is_locked %}
+                        <button type="submit" name="btn_action" value="save_draft" class="btn btn-gray">💾 Save
+                            Draft</button>
+                        {% if mod_status and mod_status.status == 'verified' %}
+                        <button type="submit" name="btn_action" value="submit_final" class="btn btn-success"
+                            onclick="return confirm('Final Submit?')">✅ Final Submit</button>
+                        {% else %}
+                        <button type="submit" name="btn_action" value="submit_moderation" class="btn btn-warning"
+                            onclick="return confirm('Submit for Moderation?')">📤 Moderation</button>
+                        <button type="submit" name="btn_action" value="submit_verification" class="btn btn-teal"
+                            onclick="return confirm('Submit for Verification?')">🔍 Verification</button>
+                        {% endif %}
+                        {% endif %}
+                        <button type="submit" name="btn_action" value="calculate" class="btn btn-primary">📊
+                            Report</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const rows = document.querySelectorAll('.student-row'), th = document.querySelector('[name="atkt_threshold"]'), bestNInput = document.getElementById('bestNInput');
+
+            // Calculate formula columns first
+            function calcFormulaColumns() {
+                rows.forEach(r => {
+                    const ins = r.querySelectorAll('.mark-input');
+                    // Get all column values for this row
+                    const colValues = {};
+                    ins.forEach(i => {
+                        const col = i.dataset.col;
+                        colValues[col] = parseFloat(i.value) || 0;
+                    });
+                    // Calculate formula columns
+                    ins.forEach(i => {
+                        const formula = i.dataset.formula;
+                        if (formula) {
+                            const parts = formula.split(':');
+                            const type = parts[0]; // AVG or SUM
+                            const cols = parts[1] ? parts[1].split(',') : [];
+                            let result = 0;
+                            if (cols.length > 0) {
+                                const values = cols.map(c => colValues[c] || 0);
+                                if (type === 'SUM') {
+                                    result = values.reduce((a, b) => a + b, 0);
+                                } else if (type === 'AVG') {
+                                    result = values.reduce((a, b) => a + b, 0) / values.length;
+                                }
+                            }
+                            i.value = result.toFixed(1);
+                            colValues[i.dataset.col] = result; // Update for chained formulas
+                        }
+                    });
+                });
+            }
+
+            function update() {
+                calcFormulaColumns(); // Calculate formula columns first
+                let n = 0, m = 0, a = 0; const t = parseFloat(th?.value) || 0;
+                const bestN = parseInt(bestNInput?.value) || 0; // 0 means use all
+                rows.forEach(r => {
+                    const ins = r.querySelectorAll('.mark-input'), tot = r.querySelector('.row-total'), st = r.querySelector('.status-cell');
+                    let s = 0, empty = true;
+
+                    // Find columns that are used in formulas (source columns)
+                    const sourceCols = new Set();
+                    ins.forEach(i => {
+                        const formula = i.dataset.formula;
+                        if (formula) {
+                            const parts = formula.split(':');
+                            const cols = parts[1] ? parts[1].split(',') : [];
+                            cols.forEach(c => sourceCols.add(c));
+                        }
+                    });
+
+                    if (bestN > 0) {
+                        // Group inputs by main question (Q1-a, Q1-b -> Q1)
+                        const groups = {};
+                        ins.forEach(i => {
+                            if (i.dataset.formula) return; // Skip calculated columns
+                            if (sourceCols.has(i.dataset.col)) return; // Skip source columns
+                            const name = i.name.split('_').pop();
+                            const mainQ = name.split('-')[0];
+                            if (!groups[mainQ]) groups[mainQ] = [];
+                            const v = parseFloat(i.value);
+                            if (!isNaN(v)) {
+                                groups[mainQ].push(v);
+                                if (v > 0) empty = false;
+                            }
+                        });
+                        // For each group, take best N
+                        for (const mainQ in groups) {
+                            groups[mainQ].sort((a, b) => b - a);
+                            const topN = groups[mainQ].slice(0, bestN);
+                            s += topN.reduce((sum, v) => sum + v, 0);
+                        }
+                        // Add calculated column values
+                        ins.forEach(i => {
+                            if (i.dataset.formula) {
+                                const v = parseFloat(i.value);
+                                if (!isNaN(v)) { s += v; if (v > 0) empty = false; }
+                            }
+                        });
+                    } else {
+                        // Sum: calculated columns + non-source columns only
+                        ins.forEach(i => {
+                            const col = i.dataset.col;
+                            // Skip source columns (they're included via calculated column)
+                            if (sourceCols.has(col)) return;
+                            let v = parseFloat(i.value);
+                            if (!isNaN(v) && v > 0) { s += v; empty = false; }
+                        });
+                    }
+
+                    tot.textContent = s.toFixed(1);
+                    if (empty) { st.innerHTML = '<span class="badge badge-danger">Medical</span>'; m++; }
+                    else if (t > 0 && s < t) { st.innerHTML = '<span class="badge badge-warning">ATKT</span>'; a++; }
+                    else { st.innerHTML = '<span class="badge badge-success">Normal</span>'; n++; }
+                });
+                document.getElementById('nc').textContent = 'Normal: ' + n;
+                document.getElementById('mc').textContent = 'Medical: ' + m;
+                document.getElementById('ac').textContent = 'ATKT: ' + a;
+            }
+            update();
+            rows.forEach(r => r.querySelectorAll('.mark-input:not(.calc-col)').forEach(i => i.addEventListener('input', update)));
+            th?.addEventListener('input', update);
+            bestNInput?.addEventListener('input', update);
+
+            // Enter key moves to next input instead of submitting form
+            const allInputs = Array.from(document.querySelectorAll('.mark-input:not([readonly])'));
+            allInputs.forEach((input, idx) => {
+                input.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const nextInput = allInputs[idx + 1];
+                        if (nextInput) nextInput.focus();
+                    }
+                });
+
+                // Validate max marks on input
+                input.addEventListener('input', function () {
+                    const max = parseFloat(this.max) || 999;
+                    const val = parseFloat(this.value) || 0;
+                    if (val > max) {
+                        alert(`Cannot enter more than ${max} marks!`);
+                        this.value = max;
+                        this.style.backgroundColor = '#fecaca';
+                        setTimeout(() => { this.style.backgroundColor = ''; }, 1000);
+                    }
+                    if (val < 0) {
+                        alert('Marks cannot be negative!');
+                        this.value = 0;
+                    }
+                });
+            });
+        });
+        function assignMod() {
+            const mod = document.getElementById('moderatorSelect').value;
+            if (!mod) { alert('Select moderator'); return; }
+            fetch('/assign_moderator', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: `subject=${encodeURIComponent('{{ curr_sub }}')}&class_name=${encodeURIComponent('{{ curr_class }}')}&moderator=${encodeURIComponent(mod)}` })
+                .then(r => r.json()).then(d => {
+                    if (d.error) alert(d.error);
+                    else { document.getElementById('genCode').textContent = d.code; document.getElementById('codeResult').style.display = 'block'; alert('Code: ' + d.code); location.reload(); }
+                });
+        }
+        function addColumn() {
+            const name = document.getElementById('newColName').value.trim();
+            const max = document.getElementById('newColMax').value || 0;
+            const coCheckboxes = document.querySelectorAll('#coSelect input:checked');
+            const cos = Array.from(coCheckboxes).map(c => c.value).join(',');
+
+            if (!name) { alert('Enter column name'); return; }
+
+            fetch('/api/columns/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `subject=${encodeURIComponent('{{ curr_sub }}')}&class_name=${encodeURIComponent('{{ curr_class }}')}&tab_type=${encodeURIComponent('{{ active_tab }}')}&column_name=${encodeURIComponent(name)}&max_marks=${max}&co_mapping=${encodeURIComponent(cos)}`
+            }).then(r => r.json()).then(d => {
+                if (d.error) alert(d.error);
+                else { alert(d.message); location.reload(); }
+            });
+        }
+        function deleteColumn(name) {
+            if (!confirm('Delete column "' + name + '"?')) return;
+            fetch('/api/columns/delete', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `subject=${encodeURIComponent('{{ curr_sub }}')}&class_name=${encodeURIComponent('{{ curr_class }}')}&tab_type=${encodeURIComponent('{{ active_tab }}')}&column_name=${encodeURIComponent(name)}`
+            }).then(r => r.json()).then(d => {
+                if (d.error) alert(d.error);
+                else { alert(d.message); location.reload(); }
+            });
+        }
+        function addMultipleColumns() {
+            const rows = document.querySelectorAll('#multiColTable tbody tr');
+            let added = 0;
+            const promises = [];
+            rows.forEach(row => {
+                const name = row.querySelector('.col-name').value.trim();
+                const max = row.querySelector('.col-max').value || 0;
+                const co = row.querySelector('.col-co').value;
+                if (name) {
+                    promises.push(
+                        fetch('/api/columns/add', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: `subject=${encodeURIComponent('{{ curr_sub }}')}&class_name=${encodeURIComponent('{{ curr_class }}')}&tab_type=internal&column_name=${encodeURIComponent(name)}&max_marks=${max}&co_mapping=${encodeURIComponent(co)}`
+                        }).then(r => r.json())
+                    );
+                    added++;
+                }
+            });
+            if (added === 0) { alert('Enter at least one column name'); return; }
+            Promise.all(promises).then(() => {
+                alert(added + ' columns added!');
+                location.reload();
+            });
+        }
+        function addMoreRows() {
+            const tbody = document.querySelector('#multiColTable tbody');
+            const row = document.createElement('tr');
+            row.innerHTML = `<td><input type="text" class="col-name" placeholder="Column name" style="margin:0;"></td>
+                <td><input type="number" class="col-max" value="10" min="0" style="margin:0; width:80px;"></td>
+                <td><select class="col-co" style="margin:0;">
+                    <option value="">None</option>
+                    {% for co in available_cos %}<option value="{{ co }}">{{ co }}</option>{% endfor %}
+                </select></td>`;
+            tbody.appendChild(row);
+        }
+    </script>
+
+    <!-- Add Column Modal -->
+    <div class="modal" id="addColumnModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📊 Add Column</h3>
+                <button class="close-btn"
+                    onclick="document.getElementById('addColumnModal').classList.remove('show')">&times;</button>
+            </div>
+            <label>Column Name</label>
+            <input type="text" id="newColName" placeholder="e.g., Q1, Assignment 1, Mid-Term">
+            <label>Max Marks</label>
+            <input type="number" id="newColMax" value="10" min="0" step="0.5">
+            <label>Map to CO(s)</label>
+            <div id="coSelect" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+                {% for co in available_cos %}
+                <label
+                    style="display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; margin: 0;">
+                    <input type="checkbox" value="{{ co }}"> {{ co }}
+                </label>
+                {% endfor %}
+            </div>
+            <button onclick="addColumn()" class="btn btn-success btn-block">Add Column</button>
+        </div>
+    </div>
+
+    <!-- Add Multiple Columns Modal -->
+    <div class="modal" id="addMultipleModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>📊 Add Multiple Columns</h3>
+                <button class="close-btn"
+                    onclick="document.getElementById('addMultipleModal').classList.remove('show')">&times;</button>
+            </div>
+            <p style="color: var(--gray); margin-bottom: 16px;">Add multiple columns at once. Enter column names, max
+                marks, and CO mapping.</p>
+            <table id="multiColTable" style="width: 100%; margin-bottom: 16px;">
+                <thead>
+                    <tr>
+                        <th>Column Name</th>
+                        <th>Max</th>
+                        <th>CO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="text" class="col-name" placeholder="e.g., Q1" style="margin:0;"></td>
+                        <td><input type="number" class="col-max" value="10" min="0" style="margin:0; width:80px;"></td>
+                        <td><select class="col-co" style="margin:0;">
+                                <option value="">None</option>{% for co in available_cos %}<option value="{{ co }}">{{
+                                    co }}</option>{% endfor %}
+                            </select></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" class="col-name" placeholder="e.g., Q2" style="margin:0;"></td>
+                        <td><input type="number" class="col-max" value="10" min="0" style="margin:0; width:80px;"></td>
+                        <td><select class="col-co" style="margin:0;">
+                                <option value="">None</option>{% for co in available_cos %}<option value="{{ co }}">{{
+                                    co }}</option>{% endfor %}
+                            </select></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" class="col-name" placeholder="e.g., Q3" style="margin:0;"></td>
+                        <td><input type="number" class="col-max" value="10" min="0" style="margin:0; width:80px;"></td>
+                        <td><select class="col-co" style="margin:0;">
+                                <option value="">None</option>{% for co in available_cos %}<option value="{{ co }}">{{
+                                    co }}</option>{% endfor %}
+                            </select></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" class="col-name" placeholder="e.g., Q4" style="margin:0;"></td>
+                        <td><input type="number" class="col-max" value="10" min="0" style="margin:0; width:80px;"></td>
+                        <td><select class="col-co" style="margin:0;">
+                                <option value="">None</option>{% for co in available_cos %}<option value="{{ co }}">{{
+                                    co }}</option>{% endfor %}
+                            </select></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" class="col-name" placeholder="e.g., Q5" style="margin:0;"></td>
+                        <td><input type="number" class="col-max" value="10" min="0" style="margin:0; width:80px;"></td>
+                        <td><select class="col-co" style="margin:0;">
+                                <option value="">None</option>{% for co in available_cos %}<option value="{{ co }}">{{
+                                    co }}</option>{% endfor %}
+                            </select></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="display: flex; gap: 10px;">
+                <button onclick="addMoreRows()" class="btn btn-gray" style="flex:1;">+ More Rows</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculated Column Modal -->
+    <div class="modal" id="calcColumnModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📊 Create Calculated Column</h3>
+                <button class="close-btn"
+                    onclick="document.getElementById('calcColumnModal').classList.remove('show')">&times;</button>
+            </div>
+            <label>Column Name</label>
+            <input type="text" id="calcColName" placeholder="e.g., Total, Average">
+            <label>Calculation Type</label>
+            <select id="calcType" onchange="updateCalcUI()">
+                <option value="">-- Select --</option>
+                <option value="AVG">Average (AVG)</option>
+                <option value="SUM">Sum (SUM)</option>
+            </select>
+            <label>Select Columns to Calculate</label>
+            <div id="calcColSelect"
+                style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; max-height: 150px; overflow-y: auto;">
+                {% for col in column_config %}
+                <label
+                    style="display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; margin: 0;">
+                    <input type="checkbox" class="calc-col-check" value="{{ col.column_name }}"
+                        data-max="{{ col.max_marks }}"> {{ col.column_name }}
+                </label>
+                {% endfor %}
+            </div>
+            <div id="calcPreview"
+                style="background: var(--bg-tertiary); padding: 12px; border-radius: 8px; margin-bottom: 16px; display: none;">
+                <strong>Preview:</strong> <span id="calcFormula"></span>
+            </div>
+            <button onclick="addCalcColumn()" class="btn btn-warning btn-block">Create Calculated Column</button>
+        </div>
+    </div>
+    <script>
+        function updateCalcUI() {
+            const type = document.getElementById('calcType').value;
+            const preview = document.getElementById('calcPreview');
+            const formula = document.getElementById('calcFormula');
+            const checks = document.querySelectorAll('.calc-col-check:checked');
+            if (type && checks.length > 0) {
+                const cols = Array.from(checks).map(c => c.value);
+                formula.textContent = `${type}(${cols.join(', ')})`;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+        document.querySelectorAll('.calc-col-check').forEach(c => c.addEventListener('change', updateCalcUI));
+
+        function addCalcColumn() {
+            const name = document.getElementById('calcColName').value.trim();
+            const type = document.getElementById('calcType').value;
+            const checks = document.querySelectorAll('.calc-col-check:checked');
+            if (!name) { alert('Enter column name'); return; }
+            if (!type) { alert('Select calculation type'); return; }
+            if (checks.length < 2) { alert('Select at least 2 columns'); return; }
+
+            const cols = Array.from(checks).map(c => c.value);
+            const maxTotal = Array.from(checks).map(c => parseFloat(c.dataset.max) || 0).reduce((a, b) => a + b, 0);
+            const maxVal = type === 'AVG' ? (maxTotal / cols.length).toFixed(1) : maxTotal;
+
+            // Create the calculated column as a formula
+            const formula = `${type}:${cols.join(',')}`;
+
+            fetch('/api/columns/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `subject=${encodeURIComponent('{{ curr_sub }}')}&class_name=${encodeURIComponent('{{ curr_class }}')}&tab_type=internal&column_name=${encodeURIComponent(name)}&max_marks=${maxVal}&co_mapping=&formula=${encodeURIComponent(formula)}`
+            }).then(r => r.json()).then(d => {
+                if (d.error) alert(d.error);
+                else { alert('Calculated column created!'); location.reload(); }
+            });
+        }
+    </script>
+
+    <!-- Register Moderator Modal -->
+    <div class="modal" id="addModeratorModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>👨‍⚖️ Register External Moderator</h3>
+                <button class="close-btn"
+                    onclick="document.getElementById('addModeratorModal').classList.remove('show')">&times;</button>
+            </div>
+            <label>Full Name *</label>
+            <input type="text" id="modName" placeholder="Dr. John Smith" required>
+            <label>Designation</label>
+            <input type="text" id="modDesignation" placeholder="Associate Professor">
+            <label>College/Institution</label>
+            <input type="text" id="modCollege" placeholder="XYZ University">
+            <label>Bank Name *</label>
+            <input type="text" id="modBankName" placeholder="State Bank of India" required>
+            <label>Bank Account Number *</label>
+            <input type="text" id="modBankAccount" placeholder="1234567890" required>
+            <label>Email Address *</label>
+            <input type="email" id="modEmail" placeholder="moderator@email.com" required>
+            <button onclick="registerModerator()" class="btn btn-purple btn-block">Register Moderator</button>
+            <p style="font-size:0.85rem; color:var(--gray); margin-top:10px; text-align:center;">* Required fields.
+                Admin approval required before assignment.</p>
+        </div>
+    </div>
+    <script>
+        function registerModerator() {
+            const name = document.getElementById('modName').value.trim();
+            const designation = document.getElementById('modDesignation').value.trim();
+            const college = document.getElementById('modCollege').value.trim();
+            const bankName = document.getElementById('modBankName').value.trim();
+            const bankAccount = document.getElementById('modBankAccount').value.trim();
+            const email = document.getElementById('modEmail').value.trim();
+            if (!name || !email || !bankName || !bankAccount) { alert('Please fill all required fields'); return; }
+            fetch('/api/moderator/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `name=${encodeURIComponent(name)}&designation=${encodeURIComponent(designation)}&college=${encodeURIComponent(college)}&bank_name=${encodeURIComponent(bankName)}&bank_account=${encodeURIComponent(bankAccount)}&email=${encodeURIComponent(email)}`
+            }).then(r => r.json()).then(d => {
+                if (d.error) alert(d.error);
+                else { alert(d.message); location.reload(); }
+            });
+        }
+    </script>
+
+    {% elif view == 'mod_portal_login' %}
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>👨‍⚖️ Moderator Portal</h2>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 24px;">External moderators: enter your
+                email and access code</p>
+            {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+            <form method="POST">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="your.email@example.com" required>
+                <label>Access Code</label>
+                <input type="text" name="code" placeholder="Enter 6-character code" maxlength="6"
+                    style="font-family: monospace; text-transform: uppercase; text-align: center; letter-spacing: 3px; font-size: 1.25rem;"
+                    required>
+                <button type="submit" class="btn btn-purple btn-block">Access Moderation</button>
+            </form>
+            <div style="margin-top: 24px; text-align: center;">
+                <a href="/" style="color: var(--gray);">← Back to Faculty Login</a>
+            </div>
+        </div>
+    </div>
+
+    {% elif view == 'mod_portal_edit' %}
+    <div class="navbar" style="background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);">
+        <div class="logo">👨‍⚖️ Moderator: {{ moderator_name }}</div>
+        <div class="nav-items">
+            <span style="background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 6px;">{{ subject }} - {{
+                class_name }}</span>
+            <a href="/mod-portal/logout" class="btn btn-danger btn-sm">Exit</a>
+        </div>
+    </div>
+    <div class="container">
+        <div class="alert alert-warning">⚠️ <strong>Important:</strong> Review and edit marks carefully. Click
+            "Finalize" when done to lock marks.</div>
+        <form method="POST" action="/mod-portal/finalize">
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div class="table-container" style="max-height: 60vh;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll</th>
+                                <th>Name</th>
+                                {% for q in questions %}<th>{{ q.id }}<br><small style="color:var(--gray);">Max: {{
+                                        q.max }}</small></th>{% endfor %}
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for std in students %}
+                            <tr class="edit-row">
+                                <td>{{ std.Roll_No }}</td>
+                                <td style="text-align: left;">{{ std.Student_Name }}</td>
+                                {% for q in questions %}
+                                <td><input type="number" class="mark-input" name="m_{{ std.Roll_No }}_{{ q.id }}"
+                                        value="{{ marks_cache.get('m_' ~ std.Roll_No ~ '_' ~ q.id, '') }}" min="0"
+                                        max="{{ q.max }}" step="0.5"></td>
+                                {% endfor %}
+                                <td><strong class="row-total">0</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="action-bar">
+                    <span></span>
+                    <button type="submit" class="btn btn-danger"
+                        onclick="return confirm('This will FINALIZE marks. Continue?')">🔒 Finalize Moderation</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script>
+        document.querySelectorAll('.edit-row').forEach(r => {
+            const inputs = r.querySelectorAll('.mark-input'), total = r.querySelector('.row-total');
+            const calc = () => { let s = 0; inputs.forEach(i => { let v = parseFloat(i.value); if (!isNaN(v)) s += v; }); total.textContent = s; };
+            calc(); inputs.forEach(i => i.addEventListener('input', calc));
+        });
+    </script>
+    {% endif %}
+
+</body>
+
+</html>
